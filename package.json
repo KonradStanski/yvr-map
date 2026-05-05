@@ -1,0 +1,24 @@
+{
+  "name": "yvr-map",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 5180 --strictPort",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "scrape": "tsx scripts/scrape.ts",
+    "render:cached": "tsx scripts/scrape.ts --cached"
+  },
+  "dependencies": {
+    "@mapbox/vector-tile": "^2.0.4",
+    "maplibre-gl": "^4.7.1",
+    "pbf": "^4.0.1"
+  },
+  "devDependencies": {
+    "@types/node": "^25.6.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.6.3",
+    "vite": "^5.4.10"
+  }
+}

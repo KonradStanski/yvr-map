@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vancouver developments · OpenFreeMap</title>
+    <style>
+      :root {
+        --sidebar-w: 360px;
+        --bg: #ffffff;
+        --fg: #0f172a;
+        --muted: #64748b;
+        --border: #e2e8f0;
+      }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; padding: 0; height: 100%; width: 100%; font-family: system-ui, sans-serif; color: var(--fg); }
+      #app { display: flex; height: 100%; width: 100%; }
+      #map { flex: 1; height: 100%; min-width: 0; position: relative; }
+      #sidebar {
+        width: var(--sidebar-w); height: 100%; background: var(--bg);
+        border-left: 1px solid var(--border); display: flex; flex-direction: column;
+      }
+      #sidebar header { padding: 12px 14px; border-bottom: 1px solid var(--border); }
+      #sidebar h1 { font-size: 15px; margin: 0 0 8px; }
+      #sidebar .controls { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+      #sidebar input, #sidebar select {
+        width: 100%; padding: 6px 8px; border: 1px solid var(--border); border-radius: 4px;
+        font-size: 12px; font-family: inherit; background: white;
+      }
+      #search { grid-column: span 2; }
+      .range-filter {
+        grid-column: span 2; display: grid; grid-template-columns: 1fr 1fr;
+        gap: 6px; padding: 7px; border: 1px solid var(--border); border-radius: 4px;
+        background: #f8fafc;
+      }
+      .range-filter .label {
+        grid-column: span 2; display: flex; justify-content: space-between; align-items: center;
+        font-size: 11px; color: var(--muted); line-height: 1;
+      }
+      .range-filter .value { color: var(--fg); font-weight: 600; }
+      .range-filter input { min-width: 0; background: white; }
+      #count { font-size: 11px; color: var(--muted); margin-top: 8px; }
+      #list { flex: 1; overflow-y: auto; }
+      .item {
+        padding: 10px 14px; border-bottom: 1px solid var(--border); cursor: pointer;
+        display: grid; grid-template-columns: 8px 1fr; gap: 10px; align-items: start;
+      }
+      .item:hover { background: #f8fafc; }
+      .item .dot { width: 8px; height: 8px; border-radius: 50%; margin-top: 5px; }
+      .item .body { min-width: 0; }
+      .item .addr { font-size: 13px; font-weight: 600; line-height: 1.25; }
+      .item .meta { font-size: 11px; color: var(--muted); margin-top: 2px; line-height: 1.3; }
+      .badge {
+        display: inline-block; padding: 1px 6px; border-radius: 3px;
+        font-size: 10px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.02em;
+      }
+      .b-approved      { background: #dcfce7; color: #166534; }
+      .b-under-review  { background: #fef3c7; color: #92400e; }
+      .b-archived      { background: #e2e8f0; color: #334155; }
+      .b-withdrawn     { background: #f1f5f9; color: #475569; }
+      .b-not-approved  { background: #fee2e2; color: #991b1b; }
+      .b-cancelled     { background: #f1f5f9; color: #475569; }
+      .b-unknown       { background: #f1f5f9; color: #475569; }
+      #legend {
+        position: absolute; bottom: 12px; left: 12px; z-index: 1;
+        background: rgba(255,255,255,0.92); padding: 8px 10px; border-radius: 6px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.15); font-size: 11px;
+      }
+      #legend .row { display: flex; align-items: center; gap: 6px; margin-top: 2px; }
+      #legend .sw { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+    </style>
+  </head>
+  <body>
+    <div id="app">
+      <div id="map">
+        <div id="legend">
+          <div class="row"><span class="sw" style="background:#22c55e"></span>Approved</div>
+          <div class="row"><span class="sw" style="background:#f59e0b"></span>Under review</div>
+          <div class="row"><span class="sw" style="background:#94a3b8"></span>Archived</div>
+          <div class="row"><span class="sw" style="background:#dc2626"></span>Not approved</div>
+        </div>
+      </div>
+      <aside id="sidebar">
+        <header>
+          <h1>Vancouver developments</h1>
+          <div class="controls">
+            <input id="search" type="search" placeholder="Search address…" />
+            <select id="status">
+              <option value="">All statuses</option>
+              <option value="approved">Approved</option>
+              <option value="under-review">Under review</option>
+              <option value="archived">Archived</option>
+              <option value="not-approved">Not approved</option>
+              <option value="withdrawn">Withdrawn</option>
+              <option value="cancelled">Cancelled</option>
+            </select>
+            <select id="year">
+              <option value="">All years</option>
+            </select>
+            <div class="range-filter">
+              <div class="label">
+                <span>Stories</span>
+                <span id="storeys-label" class="value">Any</span>
+              </div>
+              <input id="storeys-min" type="number" min="1" inputmode="numeric" placeholder="Min" />
+              <input id="storeys-max" type="number" min="1" inputmode="numeric" placeholder="Max" />
+            </div>
+          </div>
+          <div id="count">loading…</div>
+        </header>
+        <div id="list"></div>
+      </aside>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

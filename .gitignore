@@ -1,0 +1,8 @@
+node_modules
+dist
+.DS_Store
+.claude/
+*.local
+.vite
+data/.cache/
+data/parcels/
